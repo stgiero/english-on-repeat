@@ -24,7 +24,7 @@
 .page-heading p,.section-title p { color:var(--muted); margin-top:6px; font-size:14px }
 .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; min-width:0 }
 .home-grid { display:grid; grid-template-columns:minmax(0,2.18fr) minmax(0,1fr); gap:17px }
-.hero { position:relative; isolation:isolate; display:flex; align-items:center; min-height:310px; padding:31px clamp(23px,3vw,42px); overflow:hidden; border-radius:18px; border:1px solid #345143; background:#061510 url('/lesson-headphones.jpg') right center / auto 108% no-repeat; color:#f1fff5 }
+.hero { position:relative; isolation:isolate; display:flex; align-items:center; min-height:310px; padding:31px clamp(23px,3vw,42px); overflow:hidden; border-radius:18px; border:1px solid #345143; background:#061510 url('/lesson-headphones.jpg') right center / contain no-repeat; color:#f1fff5 }
 .hero::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#10251bf7 0%,#10251bda 34%,#10251b45 65%,#10251b0a 100%) }
 .hero-copy { max-width:380px }
 .hero-kicker { color:#9cf4c1; display:inline-flex; align-items:center; gap:7px; font-weight:760; letter-spacing:.15em; font-size:10px; margin-bottom:14px }
