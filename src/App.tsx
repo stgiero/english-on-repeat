@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Store } from './ui/store.tsx'
+import { OfflineStatus } from './OfflineStatus.tsx'
 import { useApp } from './ui/app-context.ts'
 import { Empty, Icon } from './ui/ui.tsx'
 import type { IconName } from './ui/ui.tsx'
@@ -73,7 +74,7 @@ function Shell() {
           <a href="#/settings" className="avatar" aria-label="Настройки профиля">{profile.name[0]?.toUpperCase() ?? 'H'}</a>
         </div>
       </header>
-      <main id="main-content" tabIndex={-1} className="main">{error && <p className="message error" role="alert">{error}</p>}{screen}</main>
+      <main id="main-content" tabIndex={-1} className="main">{error && <p className="message error" role="alert">{error}</p>}<OfflineStatus visible={!group}/>{screen}</main>
     </div>
     <nav className="bottom" aria-label="Навигация на телефоне">{nav(true)}</nav>
     <div className="toast-region" role="status">{notice && <span className="toast"><Icon name="wave" size={17}/>{notice}</span>}</div>
