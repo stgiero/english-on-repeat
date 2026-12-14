@@ -5,11 +5,19 @@ const cacheName = cachePrefix + offlineBuild.version
 const shell = new URL('index.html', scope).href
 const appFiles = new Set(offlineBuild.paths.map(path => new URL(path, scope).href))
 
+async function saveMissingFiles() {
+  const cache = await caches.open(cacheName)
+  const savedUrls = new Set((await cache.keys()).map(request => request.url))
+  const missingFiles = [...appFiles].filter(url => !savedUrls.has(url))
+  if (missingFiles.length) {
+    await cache.addAll(missingFiles.map(url => new Request(url, { cache: 'reload' })))
+  }
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(cacheName)
     try {
-      await cache.addAll([...appFiles].map(url => new Request(url, { cache: 'reload' })))
+      await saveMissingFiles()
     } catch (error) {
       await caches.delete(cacheName)
       throw error
@@ -25,6 +33,16 @@ self.addEventListener('activate', event => {
       .map(key => caches.delete(key)))
     await self.clients.claim()
   })())
+})
+
+self.addEventListener('message', event => {
+  const port = event.ports[0]
+  if (event.data?.type !== 'check-offline-cache' || !port) return
+
+  event.waitUntil(saveMissingFiles().then(
+    () => port.postMessage({ ready: true }),
+    () => port.postMessage({ ready: false }),
+  ))
 })
 
 self.addEventListener('fetch', event => {
