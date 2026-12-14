@@ -1,32 +1,43 @@
-# React + TypeScript + Vite
+# English on Repeat
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+English on Repeat — персональное веб-приложение для изучения английского языка на основе музыки, которую слушает пользователь. Идея проекта — превращать музыкальный контекст в короткие уроки, карточки и упражнения для регулярной практики.
 
-Currently, two official plugins are available:
+Проект находится на этапе подготовки. Сейчас запускается стартовый экран Vite. Учебные функции и внешние интеграции пока не реализованы.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Технологии
 
-## React Compiler
+- React и React DOM 19.3.1 — интерфейс.
+- TypeScript 7.0.2 — строгая проверка типов.
+- Vite 8.4.3 и `@vitejs/plugin-react` — локальная разработка и сборка.
+- Oxlint 1.98.0 — статический анализ.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Supabase и Cloudflare входят в предварительный план. Подключение Last.fm будет рассмотрено после проверки условий использования и отдельного согласования. Поставщик ИИ и источники учебных материалов ещё не выбраны.
 
-## Expanding the Oxlint configuration
+## Требования к окружению
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+Используйте Node.js **26.15.0**, указанный в `.nvmrc`. Проект проверен с npm **11.21.3**. Для запуска текущей версии аккаунты во внешних сервисах и переменные окружения не требуются.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+nvm install
+nvm use
+npm ci
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Если вы не используете nvm, установите Node.js указанной версии своим менеджером окружения и выполните `npm ci`. Команда устанавливает зависимости из `package-lock.json`.
+
+## Команды разработки
+
+| Команда | Назначение |
+| --- | --- |
+| `npm run dev` | Запустить сервер разработки. Адрес появится в терминале. |
+| `npm exec --no -- tsc -b` | Отдельно проверить типы приложения и конфигурации Vite локальным TypeScript. |
+| `npm run lint` | Запустить Oxlint. |
+| `npm run build` | Проверить типы и собрать приложение в `dist/`. |
+| `npm run preview` | Локально открыть результат сборки после `npm run build`. |
+
+## Документы проекта
+
+- [Описание продукта](PRODUCT.md)
+- [План развития](ROADMAP.md)
+- [Правила для агента разработки](AGENTS.md)
+- [История изменений](CHANGELOG.md)
